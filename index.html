@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#080b12" />
+    <title>Nexus — AI Customer Operations</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="favicon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <svg class="svg-sprite" aria-hidden="true">
+      <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+      <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M4 4h16v13a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V4Z"/><path d="M4 14h4l2 3h4l2-3h4"/></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+      <symbol id="i-pipeline" viewBox="0 0 24 24"><path d="M4 5h16M7 12h10M10 19h4"/><circle cx="4" cy="5" r="1"/><circle cx="7" cy="12" r="1"/><circle cx="10" cy="19" r="1"/></symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 16 4-5 3 3 5-7"/></symbol>
+      <symbol id="i-bot" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="4"/><path d="M12 2v4M8 12h.01M16 12h.01M8 16h8"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+      <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></symbol>
+      <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5Z"/><path d="m19 15 .7 2.3L22 18l-2.3.7L19 21l-.7-2.3L16 18l2.3-.7Z"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2.8 2.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-4V21a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L4.2 17l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 3 14H2.8v-4H3a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9L4.2 7 7 4.2l.1.1a1.7 1.7 0 0 0 1.9.3A1.7 1.7 0 0 0 10 3V2.8h4V3a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 7l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2v4H21a1.7 1.7 0 0 0-1.6 1Z"/></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5Z"/><path d="M4 6.5v13A2.5 2.5 0 0 0 6.5 22H20"/></symbol>
+    </svg>
+
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <div class="brand">
+          <div class="brand-mark"><span></span><span></span></div>
+          <div><strong>Nexus</strong><small>customer ops</small></div>
+        </div>
+        <nav class="main-nav" aria-label="Main navigation">
+          <button class="nav-item active" data-view="dashboard"><svg><use href="#i-grid"/></svg><span>Overview</span></button>
+          <button class="nav-item" data-view="inbox"><svg><use href="#i-inbox"/></svg><span>Inbox</span><b>12</b></button>
+          <button class="nav-item" data-view="contacts"><svg><use href="#i-users"/></svg><span>Contacts</span></button>
+          <button class="nav-item" data-view="pipeline"><svg><use href="#i-pipeline"/></svg><span>Pipeline</span></button>
+          <button class="nav-item" data-view="analytics"><svg><use href="#i-chart"/></svg><span>Analytics</span></button>
+          <button class="nav-item" data-view="followups"><svg><use href="#i-clock"/></svg><span>Follow-ups</span><b id="followupBadge">3</b></button>
+        </nav>
+        <div class="workspace-block">
+          <p>AI workspace</p>
+          <button class="agent-card" id="agentCard">
+            <span class="agent-icon"><svg><use href="#i-bot"/></svg></span>
+            <span><strong>Naya</strong><small>AI agent · Online</small></span>
+            <i></i>
+          </button>
+        </div>
+        <div class="sidebar-footer">
+          <div class="usage"><span><b>Monthly conversations</b><em>1,842 / 2,500</em></span><div><i></i></div></div>
+          <button class="profile" id="profileBtn"><span class="avatar avatar-purple">AD</span><span><strong>Adrian D.</strong><small>Workspace admin</small></span><span class="more">•••</span></button>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <button class="icon-btn mobile-menu" id="menuBtn" aria-label="Open menu"><svg><use href="#i-menu"/></svg></button>
+          <div class="search-box"><svg><use href="#i-search"/></svg><input id="globalSearch" placeholder="Search contacts, conversations..."/><kbd>⌘ K</kbd></div>
+          <div class="topbar-actions"><span class="live-pill"><i></i>Systems operational</span><button class="icon-btn" id="notificationBtn" aria-label="Open notifications"><svg><use href="#i-bell"/></svg><b id="notificationDot"></b></button><button class="primary-btn" id="newLeadBtn"><svg><use href="#i-plus"/></svg>New lead</button></div>
+        </header>
+
+        <section class="view active" id="dashboardView">
+          <div class="page-heading"><div><p class="eyebrow">MONDAY, 23 JUNE</p><h1>Good morning, Adrian.</h1><p>Your customer operation is running smoothly. Naya handled <strong>84%</strong> of conversations overnight.</p></div><button class="secondary-btn" data-go="analytics">View full report <span>→</span></button></div>
+          <div class="metrics-grid">
+            <article class="metric-card"><div class="metric-top"><span class="metric-icon blue"><svg><use href="#i-inbox"/></svg></span><span class="trend up">↗ 18.4%</span></div><p>Open conversations</p><h2>128</h2><small><b>12</b> need human attention</small></article>
+            <article class="metric-card"><div class="metric-top"><span class="metric-icon cyan"><svg><use href="#i-bot"/></svg></span><span class="trend up">↗ 6.2%</span></div><p>AI resolution rate</p><h2>84.6%</h2><small>1,204 resolved automatically</small></article>
+            <article class="metric-card"><div class="metric-top"><span class="metric-icon violet"><svg><use href="#i-users"/></svg></span><span class="trend up">↗ 24.1%</span></div><p>Qualified leads</p><h2>62</h2><small><b>18</b> sales-ready this week</small></article>
+            <article class="metric-card"><div class="metric-top"><span class="metric-icon green"><svg><use href="#i-chart"/></svg></span><span class="trend down">↓ 18 sec</span></div><p>Avg. first response</p><h2>42s</h2><small>Target: under 60 seconds</small></article>
+          </div>
+
+          <div class="dashboard-grid">
+            <article class="panel activity-panel"><div class="panel-head"><div><h3>Conversation activity</h3><p>AI vs. human resolved conversations</p></div><div class="legend"><span><i class="dot-ai"></i>AI resolved</span><span><i class="dot-human"></i>Human</span><select id="activityRange"><option value="7">Last 7 days</option><option value="30">Last 30 days</option></select></div></div><div class="chart-wrap"><div class="y-axis"><span>240</span><span>180</span><span>120</span><span>60</span><span>0</span></div><div class="bars" id="activityChart"></div></div></article>
+            <article class="panel ai-panel"><div class="ai-glow"></div><div class="panel-head"><div><span class="ai-title"><svg><use href="#i-spark"/></svg>AI performance</span><h3>Naya is learning fast.</h3></div><span class="score">92<span>/100</span></span></div><p class="ai-copy">Up 8 points this month. Product and pricing questions now have the highest confidence.</p><div class="skill-list"><div><span>Product knowledge</span><b>96%</b><i><em style="width:96%"></em></i></div><div><span>Lead qualification</span><b>89%</b><i><em style="width:89%"></em></i></div><div><span>Objection handling</span><b>82%</b><i><em style="width:82%"></em></i></div></div><button data-go="inbox">Review AI conversations <span>→</span></button></article>
+
+            <article class="panel inbox-preview"><div class="panel-head"><div><h3>Needs your attention</h3><p>Conversations Naya has handed off</p></div><button data-go="inbox">View inbox <span>→</span></button></div><div class="preview-list" id="handoffList"></div></article>
+            <article class="panel pipeline-preview"><div class="panel-head"><div><h3>Lead pipeline</h3><p>Live qualification overview</p></div><button data-go="pipeline">View pipeline <span>→</span></button></div><div class="funnel"><div><span>New inquiry</span><b>184</b><i style="--w:100%"></i></div><div><span>Qualified</span><b>62</b><i style="--w:72%"></i></div><div><span>Sales ready</span><b>18</b><i style="--w:48%"></i></div><div><span>Converted</span><b>9</b><i style="--w:30%"></i></div></div><div class="pipeline-value"><span>Pipeline value</span><strong>Rp 486.5M</strong><em>↗ 14.2% this month</em></div></article>
+          </div>
+        </section>
+
+        <section class="view" id="inboxView">
+          <div class="section-title"><div><p class="eyebrow">CUSTOMER CONVERSATIONS</p><h1>Unified inbox</h1></div><div class="segmented" id="inboxFilters"><button class="active" data-filter="All">All</button><button data-filter="AI handling">AI handling</button><button data-filter="Handed off">Handed off</button></div></div>
+          <div class="inbox-layout">
+            <aside class="conversation-list"><div class="list-search"><svg><use href="#i-search"/></svg><input id="conversationSearch" placeholder="Search conversations"/></div><div class="conversation-scroll" id="conversationList"></div></aside>
+            <article class="chat-panel"><header class="chat-header" id="chatHeader"></header><div class="message-thread" id="messageThread"></div><div class="composer"><div class="suggestion" id="aiSuggestion"><svg><use href="#i-spark"/></svg><span><b>AI suggested reply</b><small>Based on product knowledge and conversation context</small></span><button id="useSuggestion">Use reply</button></div><div class="compose-row"><button class="attach" id="attachBtn" aria-label="Attach file">＋</button><input type="file" id="attachmentInput" hidden/><textarea id="messageInput" rows="1" placeholder="Write a message..."></textarea><button class="send-btn" id="sendBtn" aria-label="Send"><svg><use href="#i-send"/></svg></button></div><div id="attachmentPill"></div><small>Press Enter to send · Shift + Enter for new line</small></div></article>
+            <aside class="customer-panel" id="customerPanel"></aside>
+          </div>
+        </section>
+
+        <section class="view" id="pipelineView">
+          <div class="section-title"><div><p class="eyebrow">LEAD MANAGEMENT</p><h1>Sales pipeline</h1><p>Every qualified conversation, organized by buying intent.</p></div><button class="primary-btn" id="addDealBtn"><svg><use href="#i-plus"/></svg>Add opportunity</button></div>
+          <div class="pipeline-summary"><span><small>Total pipeline</small><strong>Rp 486.5M</strong></span><span><small>Weighted value</small><strong>Rp 214.8M</strong></span><span><small>Conversion rate</small><strong>14.5%</strong></span><span><small>Avg. sales cycle</small><strong>12 days</strong></span></div>
+          <div class="kanban" id="kanbanBoard"></div>
+        </section>
+
+        <section class="view" id="contactsView">
+          <div class="section-title"><div><p class="eyebrow">CUSTOMER DATABASE</p><h1>Contacts</h1><p>One clean record for every customer and lead.</p></div><button class="primary-btn" id="addContactBtn"><svg><use href="#i-plus"/></svg>Add contact</button></div>
+          <article class="panel table-panel"><div class="table-toolbar"><div class="list-search"><svg><use href="#i-search"/></svg><input id="contactSearch" placeholder="Search contacts"/></div><button class="secondary-btn" id="contactFilterBtn">Filter: All</button></div><div class="table-wrap"><table><thead><tr><th>Contact</th><th>Company</th><th>Status</th><th>Last conversation</th><th>Owner</th></tr></thead><tbody id="contactsTable"></tbody></table></div></article>
+        </section>
+
+        <section class="view" id="analyticsView">
+          <div class="section-title"><div><p class="eyebrow">PERFORMANCE</p><h1>Analytics</h1><p>See how fast, helpful, and commercially effective your customer operation is.</p></div><select class="range-select" id="analyticsRange"><option value="30">Last 30 days</option><option value="quarter">Last quarter</option></select></div>
+          <div class="metrics-grid analytics-metrics" id="analyticsMetrics"><article class="metric-card"><p>Total conversations</p><h2>1,842</h2><small class="positive">↗ 18.4% vs previous period</small></article><article class="metric-card"><p>Customer satisfaction</p><h2>4.8<span>/5</span></h2><small>From 624 customer ratings</small></article><article class="metric-card"><p>Qualified lead rate</p><h2>33.7%</h2><small class="positive">↗ 4.2% vs previous period</small></article><article class="metric-card"><p>Hours saved by AI</p><h2>164h</h2><small>Equivalent to 20.5 work days</small></article></div>
+          <div class="analytics-grid"><article class="panel large-chart"><div class="panel-head"><div><h3>Response performance</h3><p>Average response time by day</p></div><span class="target-pill">Target &lt; 60 sec</span></div><div class="line-chart"><svg viewBox="0 0 800 260" preserveAspectRatio="none"><defs><linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3dd9ff" stop-opacity=".25"/><stop offset="1" stop-color="#3dd9ff" stop-opacity="0"/></linearGradient></defs><path class="area" d="M0 210 C80 190 90 120 170 145 S270 185 340 118 S450 80 520 105 S640 160 800 48 L800 260 L0 260Z"/><path class="line" d="M0 210 C80 190 90 120 170 145 S270 185 340 118 S450 80 520 105 S640 160 800 48"/></svg><div class="chart-labels"><span>May 26</span><span>Jun 2</span><span>Jun 9</span><span>Jun 16</span><span>Jun 23</span></div></div></article><article class="panel channel-panel"><div class="panel-head"><div><h3>Conversation channels</h3><p>Volume by source</p></div></div><div class="donut"><div><strong>1,842</strong><span>total</span></div></div><ul><li><span><i class="whatsapp"></i>WhatsApp</span><b>62%</b></li><li><span><i class="web"></i>Web chat</span><b>28%</b></li><li><span><i class="form"></i>Web form</span><b>10%</b></li></ul></article></div>
+        </section>
+
+        <section class="view" id="followupsView">
+          <div class="section-title"><div><p class="eyebrow">SALES MOMENTUM</p><h1>Follow-up reminders</h1><p>Keep every qualified lead moving with timely, contextual follow-ups.</p></div><button class="primary-btn" id="addReminderBtn"><svg><use href="#i-plus"/></svg>New reminder</button></div>
+          <div class="followup-layout">
+            <article class="panel reminder-panel"><div class="panel-head"><div><h3>Due today</h3><p>3 follow-ups need your attention</p></div><span class="attention-count" id="dueCount">3 due</span></div><div id="reminderList" class="reminder-list"></div></article>
+            <aside class="panel followup-insights"><span class="ai-title"><svg><use href="#i-spark"/></svg>AI PRIORITY SIGNAL</span><h3>Sarah is most likely to convert today.</h3><p>She asked about multi-location routing and has viewed the proposal twice.</p><div class="signal-score"><span>Conversion likelihood</span><strong>86%</strong><i><em></em></i></div><button class="primary-btn full" id="openSarahBtn">Open conversation</button><div class="mini-stats"><span><small>Completed this week</small><b id="completedReminderCount">12</b></span><span><small>Response rate</small><b>78%</b></span></div></aside>
+          </div>
+        </section>
+
+        <section class="view" id="agentView">
+          <div class="section-title"><div><p class="eyebrow">AI WORKSPACE</p><h1>Meet Naya.</h1><p>Configure how your AI assistant answers, qualifies, and hands off customers.</p></div><div class="agent-status-control"><span><i></i>Naya is live</span><button class="secondary-btn" id="pauseAgentBtn">Pause agent</button></div></div>
+          <div class="agent-settings-grid">
+            <article class="panel agent-overview"><div class="agent-hero"><span class="agent-orb"><svg><use href="#i-bot"/></svg></span><div><p>AI CUSTOMER ASSISTANT</p><h2>Naya</h2><span>92% knowledge confidence · 1,204 conversations resolved</span></div></div><div class="agent-stat-row"><span><small>Resolution rate</small><b>84.6%</b></span><span><small>CSAT score</small><b>4.8/5</b></span><span><small>Avg. response</small><b>42 sec</b></span></div></article>
+            <article class="panel configuration-panel"><div class="panel-head"><div><h3>Behavior & tone</h3><p>Control how Naya represents your team.</p></div></div><label>Response tone<select id="toneSelect"><option>Warm & professional</option><option>Concise & direct</option><option>Friendly & casual</option></select></label><label>Handoff confidence threshold<div class="range-row"><input id="thresholdRange" type="range" min="40" max="95" value="72"/><b id="thresholdValue">72%</b></div></label><label class="toggle-row"><span><b>Automatic lead qualification</b><small>Score leads from conversation signals</small></span><input type="checkbox" id="qualificationToggle" checked/></label><label class="toggle-row"><span><b>After-hours automation</b><small>Let Naya respond outside business hours</small></span><input type="checkbox" id="afterHoursToggle" checked/></label><button class="primary-btn" id="saveAgentBtn">Save configuration</button></article>
+            <article class="panel knowledge-panel"><div class="panel-head"><div><h3>Knowledge sources</h3><p>Content Naya can use in customer conversations.</p></div><button id="addSourceBtn">+ Add source</button></div><div id="knowledgeList"><div class="knowledge-row"><span class="metric-icon blue"><svg><use href="#i-book"/></svg></span><div><b>Product & pricing guide</b><small>48 articles · Synced 2h ago</small></div><em>96%</em><button class="sourceMenu">•••</button></div><div class="knowledge-row"><span class="metric-icon cyan"><svg><use href="#i-book"/></svg></span><div><b>Sales playbook</b><small>21 articles · Synced yesterday</small></div><em>89%</em><button class="sourceMenu">•••</button></div><div class="knowledge-row"><span class="metric-icon violet"><svg><use href="#i-book"/></svg></span><div><b>Help center</b><small>72 articles · Synced 3d ago</small></div><em>93%</em><button class="sourceMenu">•••</button></div></div></article>
+            <article class="panel handoff-panel"><div class="panel-head"><div><h3>Handoff rules</h3><p>When Naya should involve a human.</p></div><button id="addRuleBtn">+ Add rule</button></div><div id="handoffRules"><div class="rule-row"><span><i></i><b>Customer asks for pricing negotiation</b></span><em>→ Sales team</em></div><div class="rule-row"><span><i></i><b>Lead score reaches 80+</b></span><em>→ Adrian D.</em></div><div class="rule-row"><span><i></i><b>Negative sentiment detected</b></span><em>→ Support lead</em></div></div></article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="modal-backdrop" id="modalBackdrop">
+      <form class="modal" id="leadForm"><button type="button" class="modal-close" id="modalClose"><svg><use href="#i-x"/></svg></button><p class="eyebrow">SALES PIPELINE</p><h2>Add an opportunity</h2><p>Create a deal and place it in the appropriate pipeline stage.</p><label>Opportunity contact<input name="name" required placeholder="e.g. Sarah Wijaya"/></label><label>Company<input name="company" required placeholder="e.g. Kopi Nusa"/></label><div class="form-grid"><label>Estimated deal value<input name="value" placeholder="Rp 25M"/></label><label>Pipeline stage<select name="stage"><option>New inquiry</option><option>Qualified</option><option>Sales ready</option></select></label></div><button class="primary-btn full" type="submit">Create opportunity</button></form>
+    </div>
+    <div class="modal-backdrop" id="contactModal">
+      <form class="modal" id="contactForm"><button type="button" class="modal-close" id="contactModalClose"><svg><use href="#i-x"/></svg></button><p class="eyebrow">CRM CONTACT</p><h2>Add a contact</h2><p>Create a customer record without adding a sales opportunity.</p><label>Full name<input name="name" required placeholder="e.g. Sarah Wijaya"/></label><div class="form-grid"><label>Email<input name="email" type="email" required placeholder="sarah@company.com"/></label><label>Phone<input name="phone" placeholder="+62 812 0000 0000"/></label></div><label>Company<input name="company" required placeholder="e.g. Kopi Nusa"/></label><div class="form-grid"><label>Contact status<select name="status"><option>New lead</option><option>Qualified</option><option>Customer</option></select></label><label>Owner<select name="owner"><option>Adrian</option><option>Maya</option><option>Naya AI</option></select></label></div><button class="primary-btn full" type="submit">Create contact</button></form>
+    </div>
+    <div class="modal-backdrop" id="newLeadModal">
+      <form class="modal" id="newLeadForm"><button type="button" class="modal-close" id="newLeadModalClose"><svg><use href="#i-x"/></svg></button><p class="eyebrow">LEAD CAPTURE</p><h2>Add a new lead</h2><p>Record an interested prospect for qualification before creating an opportunity.</p><label>Full name<input name="name" required placeholder="e.g. Sarah Wijaya"/></label><div class="form-grid"><label>Email<input name="email" type="email" required placeholder="sarah@company.com"/></label><label>Phone<input name="phone" placeholder="+62 812 0000 0000"/></label></div><label>Company<input name="company" required placeholder="e.g. Kopi Nusa"/></label><div class="form-grid"><label>Lead source<select name="source"><option>WhatsApp</option><option>Web chat</option><option>Web form</option><option>Referral</option></select></label><label>Priority<select name="priority"><option>Warm</option><option>Hot</option><option>Cold</option></select></label></div><label>Service interest<select name="interest"><option>AI customer support</option><option>CRM automation</option><option>Lead qualification</option><option>Multi-location routing</option></select></label><button class="primary-btn full" type="submit">Create lead</button></form>
+    </div>
+    <aside class="side-drawer" id="notificationDrawer"><header><div><p class="eyebrow">ACTIVITY CENTER</p><h2>Notifications</h2></div><button class="drawer-close" data-close-drawer><svg><use href="#i-x"/></svg></button></header><div class="drawer-actions"><button id="markReadBtn">Mark all as read</button></div><div id="notificationList" class="notification-list"><article class="unread"><span class="metric-icon violet"><svg><use href="#i-users"/></svg></span><div><b>High-intent lead qualified</b><p>Dimas from Urban Supply reached a lead score of 91.</p><small>8 minutes ago</small></div></article><article class="unread"><span class="metric-icon cyan"><svg><use href="#i-inbox"/></svg></span><div><b>Conversation handed off</b><p>Sarah asked about routing across 12 outlets.</p><small>12 minutes ago</small></div></article><article><span class="metric-icon green"><svg><use href="#i-check"/></svg></span><div><b>Follow-up completed</b><p>Maya replied to the Serene Skin opportunity.</p><small>1 hour ago</small></div></article></div></aside>
+
+    <div class="modal-backdrop" id="detailModal"><article class="modal detail-modal"><button type="button" class="modal-close" data-close-detail><svg><use href="#i-x"/></svg></button><div id="detailModalBody"></div></article></div>
+    <div class="modal-backdrop" id="reminderModal"><form class="modal" id="reminderForm"><button type="button" class="modal-close" data-close-reminder><svg><use href="#i-x"/></svg></button><p class="eyebrow">FOLLOW-UP</p><h2>Schedule a reminder</h2><p>Add the next action so this lead never goes cold.</p><label>Contact<select name="contact"><option>Sarah Wijaya · Kopi Nusa</option><option>Rizky Pratama · Ruang Legal</option><option>Dimas Alvaro · Urban Supply</option></select></label><label>Reminder note<input name="note" required placeholder="e.g. Send tailored proposal"/></label><div class="form-grid"><label>Date<input name="date" type="date" required/></label><label>Time<input name="time" type="time" value="10:00" required/></label></div><button class="primary-btn full" type="submit">Schedule reminder</button></form></div>
+    <div class="modal-backdrop" id="settingsModal"><form class="modal" id="settingsForm"><button type="button" class="modal-close" data-close-settings><svg><use href="#i-x"/></svg></button><p class="eyebrow">WORKSPACE SETTINGS</p><h2>Profile & preferences</h2><p>Update your Nexus workspace details.</p><label>Display name<input name="displayName" value="Adrian D."/></label><label>Workspace name<input name="workspace" value="Nexus Customer Ops"/></label><label>Timezone<select name="timezone"><option>Asia/Jakarta (GMT+7)</option><option>Asia/Singapore (GMT+8)</option></select></label><button class="primary-btn full" type="submit">Save settings</button></form></div>
+    <div class="toast" id="toast"><svg><use href="#i-check"/></svg><span>Saved successfully</span></div>
+    <script src="app.js"></script>
+  </body>
+</html>
